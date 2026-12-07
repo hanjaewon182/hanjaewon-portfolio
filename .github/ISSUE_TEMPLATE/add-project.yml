@@ -1,0 +1,101 @@
+name: 📂 프로젝트 추가
+description: 양식을 채워 제출하면 포트폴리오 웹사이트와 README에 프로젝트가 자동으로 추가돼요.
+title: "[프로젝트 추가] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        제목 칸의 `[프로젝트 추가]`는 지우지 말고 뒤에 프로젝트 이름만 적어 주세요.
+        제출하면 1분 안에 자동으로 추가되고, 이 이슈에 결과 댓글이 달려요.
+        표나 코드 블록 같은 **마크다운**을 그대로 쓸 수 있어요.
+
+  - type: input
+    attributes:
+      label: 폴더 이름 (영어)
+      description: 저장소에 만들어질 폴더 이름이에요. 영어 소문자, 숫자, - 만 써 주세요.
+      placeholder: my-project
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: 프로젝트 이름
+      placeholder: 한기대 공지비서
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: 이모지
+      description: 카드 왼쪽 위에 들어갈 이모지 하나
+      placeholder: 📢
+  - type: dropdown
+    attributes:
+      label: 구분
+      options:
+        - 팀 프로젝트
+        - 개인 프로젝트
+        - 실습
+        - 기획
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: 한 줄 설명 (카드에 표시)
+      placeholder: 흩어진 학교 공지를 자동으로 모아 정리해 주는 봇
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: 부제목 (상세 페이지 맨 위)
+      description: 비워 두면 한 줄 설명이 들어가요.
+  - type: input
+    attributes:
+      label: 기간
+      placeholder: 2026.09 ~ 2026.12
+  - type: input
+    attributes:
+      label: 팀 구성
+      placeholder: 4명 · 창의적공학설계 2팀   (혼자면 '개인')
+  - type: input
+    attributes:
+      label: 내 역할
+      placeholder: AI 정리 (B 파트)
+  - type: input
+    attributes:
+      label: 사용 기술 (쉼표로 구분)
+      placeholder: Python, GitHub Actions, Discord Webhook
+  - type: textarea
+    attributes:
+      label: 팀원 (선택)
+      description: "한 줄에 한 명씩 `파트 | 이름 | 맡은 일 | 나` 형식으로. 본인 줄 끝에만 `나`를 적어요."
+      placeholder: |
+        A 수집 | 이민서 | 게시판 수집, 수집 워크플로
+        B AI 정리 | 한재원 | 프롬프트, AI 호출, 형식 검사 | 나
+  - type: textarea
+    attributes:
+      label: 링크 (선택)
+      description: "한 줄에 하나씩 `버튼 이름 | 주소` 형식으로. 상세 페이지에 버튼으로 나와요."
+      placeholder: |
+        발표 자료 | https://...
+        실행해 보기 | https://...
+
+  - type: textarea
+    attributes:
+      label: 1. 프로젝트 소개
+      description: 만든 이유, 주요 기능, 동작 흐름 등 (발표 자료 요약)
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 2. 실행 방법
+      description: 설치 방법, 실행 명령어, 사용법
+  - type: textarea
+    attributes:
+      label: 3. 내가 한 부분 중 중요하게 생각한 부분
+      description: 중요한 코드나 알고리즘, 고민한 점과 해결 과정. 코드는 ``` 로 감싸 주세요.
+  - type: textarea
+    attributes:
+      label: 4. 느낀 점 및 향후 수정할 부분
+  - type: textarea
+    attributes:
+      label: 5. 기타
+      description: 일정, 협업 방식, 참고 자료 등
