@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한재원 · Portfolio</title>
+<meta name="description" content="한재원의 프로젝트 포트폴리오">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<style>
+:root{
+  --bg:#fafaf9; --surface:#ffffff; --text:#18181b; --sub:#52525b; --muted:#a1a1aa;
+  --line:#e4e4e7; --soft:#f4f4f5; --accent:#2563eb; --accent-soft:#eff4ff;
+  --radius:14px; --max:1040px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(250,250,249,.85);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+nav.scrolled{border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;height:60px;gap:28px}
+.brand{font-weight:700;letter-spacing:-.02em}
+.brand span{color:var(--accent)}
+nav .links{display:flex;gap:22px;margin-left:auto;font-size:14.5px;color:var(--sub)}
+nav .links a:hover{color:var(--text)}
+
+/* hero */
+.hero{padding:96px 0 72px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--sub);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 10px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#22c55e;display:block}
+.hero h1{font-size:clamp(36px,6vw,56px);line-height:1.2;letter-spacing:-.035em;margin:22px 0 16px;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:clamp(17px,2.2vw,19px);color:var(--sub);max-width:600px;margin:0}
+.cta{display:flex;gap:10px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:10px;font-size:15px;font-weight:600;border:1px solid var(--line);background:var(--surface);transition:transform .15s,border-color .15s,background .15s}
+.btn:hover{border-color:#d4d4d8;transform:translateY(-1px)}
+.btn.dark{background:var(--text);color:#fff;border-color:var(--text)}
+.btn.dark:hover{background:#27272a}
+.btn svg{width:17px;height:17px}
+
+/* sections */
+section{padding:56px 0}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:28px}
+.sec-h h2{font-size:26px;letter-spacing:-.025em;margin:0}
+.sec-h span{font-size:14px;color:var(--muted)}
+
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.info{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.info small{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.info b{font-size:16.5px;font-weight:600}
+
+.stack{display:grid;gap:14px}
+.stack-row{display:flex;gap:16px;align-items:flex-start}
+.stack-row h4{margin:6px 0 0;width:92px;flex:none;font-size:14px;color:var(--muted);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;padding:6px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--line);color:var(--text)}
+
+/* project cards */
+.filters{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+.filter{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--sub);cursor:pointer}
+.filter.on{background:var(--text);border-color:var(--text);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;text-align:left;font:inherit;color:inherit}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 36px -14px rgba(24,24,27,.18);border-color:#d4d4d8}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.card .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.icon{width:48px;height:48px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:24px}
+.tag{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--sub)}
+.tag.team{background:var(--accent-soft);color:var(--accent)}
+.tag.plan{background:#fef7e6;color:#a16207}
+.card h3{margin:0 0 8px;font-size:20px;letter-spacing:-.02em}
+.card p{margin:0 0 20px;color:var(--sub);font-size:15px;line-height:1.65;flex:1}
+.meta{display:grid;gap:8px;padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+.meta div{display:flex;gap:10px}
+.meta dt{color:var(--muted);width:40px;flex:none}
+.meta dd{margin:0;color:var(--text)}
+.tech{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tech span{font-size:12.5px;padding:3px 9px;border-radius:6px;background:var(--soft);color:var(--sub)}
+.more{position:absolute;right:24px;top:30px;opacity:0;transform:translateX(-4px);transition:.2s;color:var(--muted)}
+
+footer{padding:48px 0 64px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* detail */
+#detail{display:none}
+body.detail #home{display:none}
+body.detail #detail{display:block}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;color:var(--sub);margin:36px 0 28px;cursor:pointer;background:none;border:0;font-family:inherit;padding:0}
+.back:hover{color:var(--text)}
+.d-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:16px}
+.d-head .icon{width:64px;height:64px;font-size:32px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.d-head h1{margin:2px 0 6px;font-size:clamp(28px,4.4vw,38px);letter-spacing:-.03em;line-height:1.25}
+.d-head p{margin:0;color:var(--sub);font-size:17px}
+.d-actions{display:flex;gap:8px;margin:24px 0 28px;flex-wrap:wrap}
+.d-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:20px}
+.d-meta div{background:var(--surface);padding:16px 20px}
+.d-meta small{display:block;font-size:12.5px;color:var(--muted);margin-bottom:3px}
+.d-meta b{font-weight:600;font-size:15px}
+.d-tech{margin:-4px 0 20px}
+.members{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px 20px;margin-bottom:20px}
+.members h4{margin:12px 0 4px;font-size:13px;color:var(--muted);font-weight:500}
+.mem{display:grid;grid-template-columns:120px 90px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px}
+.mem:first-of-type{border-top:0}
+.mem.me{color:var(--accent)}
+.mem .r{color:var(--sub)}
+.mem.me .r{color:var(--accent)}
+.toc{position:sticky;top:84px;font-size:14px}
+.toc h4{font-size:12.5px;color:var(--muted);font-weight:500;margin:0 0 10px;letter-spacing:.02em}
+.toc a{display:block;padding:5px 0 5px 12px;color:var(--sub);border-left:2px solid var(--line)}
+.toc a:hover,.toc a.on{color:var(--text);border-color:var(--text)}
+.d-body{display:grid;grid-template-columns:1fr 200px;gap:48px;align-items:start;padding-bottom:40px}
+
+/* markdown */
+.md{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:44px 48px;min-width:0}
+.md>*:first-child{margin-top:0}
+.md h2{font-size:24px;letter-spacing:-.025em;margin:56px 0 18px;padding-top:8px;scroll-margin-top:84px}
+.md h2:first-child{margin-top:0}
+.md h3{font-size:18.5px;letter-spacing:-.015em;margin:34px 0 12px}
+.md p,.md li{color:#3f3f46;font-size:16px}
+.md strong{color:var(--text)}
+.md a{color:var(--accent)}
+.md a:hover{text-decoration:underline}
+.md hr{display:none}
+.md ul,.md ol{padding-left:22px}
+.md li{margin:4px 0}
+.md li input[type=checkbox]{margin-right:6px;accent-color:var(--accent)}
+.md blockquote{margin:16px 0;padding:14px 18px;background:var(--soft);border-radius:10px;color:var(--sub)}
+.md blockquote p{margin:0;color:var(--sub)}
+.md table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;display:block;overflow-x:auto}
+.md th,.md td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.md th{font-weight:600;color:var(--sub);background:var(--soft);white-space:nowrap}
+.md tr:last-child td{border-bottom:0}
+.md code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--soft);padding:2px 6px;border-radius:5px}
+.md pre{background:#fafafa;border:1px solid var(--line);border-radius:12px;padding:18px 20px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+.md pre code{background:none;padding:0;font-size:inherit}
+.md pre code.hljs{background:none;padding:0}
+.md img{max-width:100%;border-radius:10px}
+
+@media (max-width:860px){
+  .d-body{grid-template-columns:1fr}
+  .toc{display:none}
+  .md{padding:28px 22px}
+  .mem{grid-template-columns:1fr;gap:2px}
+}
+@media (max-width:560px){
+  nav .links{gap:14px}
+  .hero{padding:64px 0 48px}
+  .d-head{flex-direction:column;gap:14px}
+  .stack-row{flex-direction:column;gap:8px}
+  .stack-row h4{margin:0}
+}
+@media (hover:hover){.card:hover .more{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#/">한재원<span>.</span></a>
+  <div class="links"><a href="#/about" data-scroll="about">About</a><a href="#/stack" data-scroll="stack">Stack</a><a href="#/projects" data-scroll="projects">Projects</a></div>
+</div></nav>
+
+<main id="home">
+  <div class="wrap">
+    <header class="hero">
+      <span class="eyebrow"><i></i>한국기술교육대학교 · [학과]</span>
+      <h1>불편한 일을 <em>자동화</em>하고,<br>필요한 도구를 직접 만듭니다.</h1>
+      <p>안녕하세요, 한재원입니다. 흩어진 정보를 모아 정리해 주는 봇부터 게임 설계 도구, 아두이노 회로까지 손에 잡히는 결과물을 만드는 걸 좋아합니다.</p>
+      <div class="cta">
+        <a class="btn dark" href="#/projects" data-scroll="projects">프로젝트 보기</a>
+        <a class="btn" id="ghLink" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+        <a class="btn" href="mailto:[이메일]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+      </div>
+    </header>
+
+    <section id="about">
+      <div class="sec-h"><h2>About</h2></div>
+      <div class="about">
+        <div class="info"><small>학교</small><b>한국기술교육대학교</b></div>
+        <div class="info"><small>학과 · 학년</small><b>[학과] · [학년]</b></div>
+        <div class="info"><small>관심 분야</small><b>자동화 · AI 활용 · 웹 · 임베디드</b></div>
+        <div class="info"><small>연락처</small><b>[이메일]</b></div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="sec-h"><h2>Tech Stack</h2></div>
+      <div class="stack">
+        <div class="stack-row"><h4>Languages</h4><div class="chips"><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">HTML / CSS</span><span class="chip">C++ (Arduino)</span></div></div>
+        <div class="stack-row"><h4>Platforms</h4><div class="chips"><span class="chip">GitHub Actions</span><span class="chip">GitHub Models</span><span class="chip">GitHub Pages</span><span class="chip">Arduino UNO</span></div></div>
+        <div class="stack-row"><h4>Tools</h4><div class="chips"><span class="chip">Git</span><span class="chip">Discord Webhook</span><span class="chip">Canvas API</span></div></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="sec-h"><h2>Projects</h2><span id="pcount"></span></div>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+  </div>
+</main>
+
+<main id="detail"><div class="wrap">
+  <button class="back" onclick="location.hash='#/projects'">← 프로젝트 목록</button>
+  <div class="d-head"><div class="icon" id="dIcon"></div><div><h1 id="dTitle"></h1><p id="dSum"></p></div></div>
+  <div class="d-actions" id="dActions"></div>
+  <div class="d-meta" id="dMeta"></div>
+  <div class="chips d-tech" id="dTech"></div>
+  <div id="dMembers"></div>
+  <div class="d-body"><article class="md" id="dBody"></article><aside class="toc" id="dToc"></aside></div>
+</div></main>
+
+<footer><div class="wrap"><span>© 2026 한재원</span><span>Built with GitHub Pages</span></div></footer>
+
+<script>
+/* ✏️ 내 GitHub 아이디로 바꾸세요 */
+const GITHUB_ID = 'hanjaewon182';
+const REPO = 'hanjaewon-portfolio';
+
+const PROJECTS = [
+ {
+  "id": "kut-notice-bot",
+  "emoji": "📢",
+  "title": "한기대 공지비서",
+  "kind": "팀 프로젝트",
+  "summary": "흩어진 학교 공지를 자동으로 모으고, AI가 대상·마감을 정리해 매일 아침 디스코드로 알려주는 봇",
+  "tagline": "흩어진 학교 공지를, 나에게 맞게 매일 아침",
+  "period": "2026 2학기 · 10~13주차",
+  "team": "4명 · 창의적공학설계 2팀",
+  "role": "AI 정리 (B 파트)",
+  "tech": [
+   "Python",
+   "GitHub Actions",
+   "GitHub Models",
+   "GitHub Pages",
+   "Discord Webhook"
+  ],
+  "links": [
+   {
+    "label": "발표 자료",
+    "href": "https://github.com/hanjaewon182/hanjaewon-portfolio/blob/main/kut-notice-bot/docs/presentation.pdf"
+   }
+  ],
+  "members": [
+   {
+    "part": "A 수집",
+    "name": "이민서",
+    "task": "게시판 7곳 수집, 새 공지 찾기, 수집 워크플로, 오류 자동 Issue"
+   },
+   {
+    "part": "B AI 정리",
+    "name": "한재원",
+    "task": "정보 추출 프롬프트, AI 호출·형식 검사, 중복 합치기, 날씨 한 줄",
+    "me": true
+   },
+   {
+    "part": "C 판단·정리",
+    "name": "만비카",
+    "task": "데이터 형식 설계, 관련도·마감 판단, 자동 커밋, 설정 Issue 양식"
+   },
+   {
+    "part": "D 화면·자동화",
+    "name": "홍성민",
+    "task": "웹페이지, 디스코드 전송, Pages·Secrets, 브리핑 워크플로"
+   }
+  ],
+  "md": "# 📢 한기대 공지비서\n\n> 흩어진 학교 공지를, 나에게 맞게 매일 아침\n> GitHub Actions로 공지를 자동 수집하고, AI가 정리해서 맞춤으로 알려주는 봇\n\n- **과목**: 창의적공학설계 기말 팀 프로젝트 (GitHub 기반 자동화 프로젝트)\n- **팀**: 창의적공학설계 2팀\n- **개발 기간**: 10주차 ~ 13주차 (4주)\n- **발표 자료**: [docs/presentation.pdf](docs/presentation.pdf)\n\n| 역할 | 담당 | 맡은 일 |\n|------|------|--------|\n| A 수집 | 이민서 | 게시판 7곳 수집, 새 공지·수정된 공지 찾기, 수집 워크플로, 오류 자동 Issue, 온통청년 API |\n| **B AI 정리** | **한재원 (본인)** | 정보 뽑기 프롬프트, AI 호출·형식 검사, 중복 공지 합치기, 날씨·옷차림, GitHub Models, 청년정책 요약 |\n| C 판단·정리 | 만비카 | 데이터 형식 설계, 관련도·마감 임박 판단, 브리핑 구성, 자동 커밋, 설정 Issue 양식 |\n| D 화면·자동화 | 홍성민 | 웹페이지, 디스코드 전송, GitHub Pages·Secrets, 브리핑 워크플로 |\n\n---\n\n## 1. 프로젝트 소개\n\n### 1.1 만든 이유\n학교 공지를 볼 때 불편한 점이 세 가지 있었습니다.\n\n1. **공지가 여러 곳에 흩어져 있음**: 학교 홈페이지, 학과, 생활관 게시판에 각각 들어가서 확인해야 합니다.\n2. **나에게 해당하는지 알기 어려움**: 대상과 마감이 본문 속에 묻혀 있어서 끝까지 읽어야 판단할 수 있습니다.\n3. **마감을 놓침**: 확인한 공지도 마감일을 따로 기억해두지 않으면 지나쳐 버립니다.\n\n그래서 **공지를 자동으로 모으고, 나에게 해당하는 것만 \"언제까지 무엇을\" 해야 하는지로 정리해서 알려주는 봇**을 만들었습니다.\n\n### 1.2 결과물\n**① 매일 아침 7시 디스코드 브리핑**\n- 오늘 날씨와 옷차림 한 줄, 마감 임박 공지, 새 공지를 한 메시지로 보냅니다.\n- 낮에 ★★★ 공지가 올라오면 한 번 더 알려줍니다.\n- 마감 임박에 오른 공지는 새 공지 목록에서 빼서 같은 공지가 두 번 나오지 않게 했습니다.\n\n```\n공지비서 BOT · 오늘 07:00\n오늘 날씨 맑음, 6° → 17° · 일교차 커서 겉옷 챙기세요\n[마감 임박]\nNEW [장학] 근로장학생 추가 모집 | ★★★ | D-2\n    1학년 재학생 대상 · 신청서 제출\n[새 공지]\nNEW [공모전] SW 아이디어 공모전 | ★★ | D-22\n```\n\n**② 전체 공지 웹페이지 (GitHub Pages)**\n- 위쪽에 내 설정이 한 줄로 표시됩니다.\n- 분류(장학·학사·취업·학과·생활관)와 정렬(관련도순·마감 임박순·최신순)로 원하는 공지만 골라 볼 수 있습니다.\n- 공지마다 대상, 할 일, 출처, 원문 링크를 함께 보여줍니다.\n- 관련도가 낮은 공지는 접어 둡니다.\n\n### 1.3 수집 대상\n| 출처 | 게시판 |\n|------|--------|\n| 학교 홈페이지 | 일반공지, 학사공지, 장학공지, 채용공지 |\n| 우리 학과 | 학과 공지, 취업 게시판 |\n| 생활관 | 생활관 공지 |\n| 정부 (13주차) | 온통청년 API: 대학생·장학·일자리 분야 청년정책 |\n\n로그인 없이 볼 수 있는 곳만 모았습니다. 자유게시판과 자료실은 공지가 아니라서, 아우누리는 로그인이 필요할 수 있어서 뺐습니다.\n\n### 1.4 나에게 맞추는 기준 (관련도)\n| 관련도 | 조건 |\n|:-----:|------|\n| ★★★ | 대상이 나와 명확히 맞음 (학과·학년·학적) + 마감 있음 |\n| ★★ | 전체 대상이면서 관심분야 또는 항상 보기 분류 |\n| ★ | 그 외 공지, 대상이 불명확한 공지 |\n| 숨김 | 대상이 명확히 다르거나 제외 조건에 해당 |\n\n설정은 웹페이지의 **[설정 변경]** 버튼으로 GitHub Issue 양식을 제출하면 자동으로 반영됩니다. 이때 AI를 다시 부르지 않고 관련도만 다시 계산합니다.\n\n### 1.5 동작 흐름\n```\n① 자동 실행        ② 공지 수집        ③ AI 정리         ④ 관련도·마감 판단   ⑤ 저장         ⑥ 게시·알림\nGitHub Actions  →  requests, bs4  →  GitHub Models  →  파이썬 코드       →  자동 커밋  →  Pages, 디스코드\n(하루 3번)\n```\n- **매일 아침 7시**: 별도 브리핑 워크플로가 날씨, 마감 임박, 새 공지를 디스코드로 보냅니다.\n- **설정 변경**: Issue 양식을 제출하면 설정 파일이 자동 커밋되고 관련도를 다시 계산합니다.\n- **수집 실패**: 오류 내용을 Issue로 자동 등록합니다.\n- **비밀 정보**: 디스코드 웹훅 주소와 API 키는 GitHub Secrets에 보관합니다.\n\n실행부터 AI 호출, 저장, 게시까지 **모두 GitHub 안에서** 이루어집니다.\n\n### 1.6 사용 기술\n| 구분 | 사용한 것 |\n|------|----------|\n| 언어 | Python |\n| 라이브러리 | `requests`, `beautifulsoup4`, `openai`(GitHub Models 호출), `jinja2`, `json`, `datetime` |\n| AI | GitHub Models (기본), Claude Haiku 5.5 (대안) |\n| GitHub | Actions, Models, Pages, Issues, Secrets |\n| 외부 서비스 | 기상청 단기예보 API, 디스코드 웹훅, 온통청년 API |\n\n---\n\n## 2. 실행 방법\n\n> ⚠️ 아래 파일·Secret 이름은 예시입니다. 실제 저장소 구조에 맞게 고쳐주세요.\n\n### 2.1 GitHub에서 자동 실행 (권장)\n1. 이 저장소를 **Fork** 합니다.\n2. **Settings → Secrets and variables → Actions**에 다음 값을 등록합니다.\n   | 이름 | 값 |\n   |------|----|\n   | `DISCORD_WEBHOOK_URL` | 디스코드 채널 웹훅 주소 |\n   | `KMA_API_KEY` | 기상청 단기예보 API 키 |\n   | `YOUTH_API_KEY` | 온통청년 API 키 (청년정책 기능 사용 시) |\n\n   GitHub Models는 Actions 기본 토큰(`GITHUB_TOKEN`)으로 호출하므로 따로 키를 등록하지 않아도 됩니다.\n3. **Settings → Pages**에서 배포 브랜치를 선택합니다.\n4. **Actions** 탭에서 워크플로를 활성화합니다. 이후 하루 3번 자동 수집, 매일 아침 7시에 브리핑이 실행됩니다. `Run workflow` 버튼으로 바로 실행해 볼 수도 있습니다.\n5. 웹페이지의 **[설정 변경]**을 눌러 학과·학년·관심분야를 입력합니다.\n\n### 2.2 내 컴퓨터에서 실행\n```bash\ngit clone https://github.com/hanjaewon182/hanjaewon-portfolio.git\ncd hanjaewon-portfolio/kut-notice-bot\npip install requests beautifulsoup4 openai jinja2\n\n# 환경 변수 설정 (Windows는 set, macOS/Linux는 export)\nexport GITHUB_TOKEN=[개인 액세스 토큰]\nexport DISCORD_WEBHOOK_URL=[웹훅 주소]\nexport KMA_API_KEY=[기상청 API 키]\n\npython [main.py]\n```\n\n---\n\n## 3. 내가 담당한 부분: B · AI 정리\n\n> 담당: **한재원**\n> 수집된 공지 원문을 AI에게 보내 **대상·마감·할 일·준비물·분류**를 일정한 형식으로 뽑아내는 부분\n\n### 3.1 AI가 하는 일\n공지마다 쓰는 형식이 달라서 정규식 같은 규칙만으로는 대상과 마감을 정확히 뽑기 어렵습니다. 그래서 이 부분에 AI를 썼습니다.\n\n**입력 (공지 원문)**\n```\n[장학] 2학기 근로장학생 추가 모집 안내\n1. 대상: 학부 1학년 재학생\n2. 신청 기간: 11. 3.(월) ~ 11. 5.(수) 17:00\n3. 제출 서류: 근로장학생 신청서(붙임 양식)\n```\n\n**출력 (AI 정리 결과)**\n```json\n{\n  \"target\": \"1학년 재학생\",\n  \"deadline\": \"2026-11-05 17:00\",\n  \"todo\": \"신청서 제출\",\n  \"materials\": \"근로장학생 신청서\",\n  \"category\": \"장학\"\n}\n```\n\n### 3.2 설계에서 중요하게 생각한 점\n\n**① AI는 정보만 뽑고, 판단은 코드가 한다**\nAI에게 관련도까지 맡기면 같은 공지라도 실행할 때마다 결과가 달라질 수 있고, 왜 그 점수가 나왔는지 설명할 수 없습니다. 그래서 AI는 **정보 추출**만 하고, 뽑은 정보를 내 설정과 비교하는 **관련도 판단은 파이썬 코드(C 담당)**가 맡도록 역할을 나눴습니다. 덕분에 결과가 항상 같고, 이유를 설명할 수 있습니다.\n\n**② 형식 검사**\nAI 응답을 그대로 믿지 않고 JSON으로 읽을 수 있는지, 필수 항목이 모두 있는지, 마감일이 날짜 형식인지 검사합니다. 검사에 실패한 공지는 저장하지 않고 다음 실행 때 다시 시도합니다.\n\n**③ 무료 한도 대응**\nGitHub Models 무료 버전은 요청당 글 양과 하루 요청 수에 제한이 있습니다.\n- **새 공지만** AI에 보내서 하루 약 10~20회로 요청 수를 줄였습니다.\n- 긴 공지는 **앞부분만** 보냅니다. 대상과 마감은 보통 앞쪽에 있기 때문입니다.\n- 실패한 공지는 **다음 실행 때 다시 시도**합니다.\n- AI 호출 부분을 **따로 분리**해서, 한도가 부족하면 Claude Haiku 5.5로 쉽게 바꿀 수 있게 했습니다.\n\n**④ 중복 공지 합치기**\n같은 내용이 학교 홈페이지와 학과 게시판에 동시에 올라오는 경우가 있어서, 같은 공지를 하나로 합쳤습니다.\n\n**⑤ 날씨·옷차림 한 줄**\n기상청 예보의 최저·최고 기온과 날씨로 \"일교차 커서 겉옷 챙기세요\" 같은 한 줄을 만들어 아침 브리핑 맨 위에 넣었습니다.\n\n### 3.3 핵심 코드\n<!-- ✏️ 실제 작성한 코드에서 AI 호출 + 형식 검사 부분을 20~40줄 정도 붙여넣고, 파일 경로를 적어주세요 -->\n`[파일 경로, 예: src/ai_extract.py]`\n```python\n# 여기에 실제 코드 붙여넣기\n```\n\n---\n\n## 4. 느낀 점 및 향후 수정할 부분\n\n<!-- ✏️ 아래는 초안입니다. 본인 경험에 맞게 고쳐주세요 -->\n\n### 느낀 점\n- AI를 쓸 때 \"무엇을 AI에게 맡기고 무엇을 코드로 처리할지\" 나누는 것이 중요하다는 것을 배웠습니다. AI가 정보 추출만 하게 하니 결과가 안정적이고 설명하기도 쉬웠습니다.\n- 무료 API의 한도 안에서 동작하도록 새 공지만 보내고, 실패하면 재시도하는 구조를 설계하면서 실제 서비스의 제약을 고려하는 경험을 했습니다.\n- 작업을 PR로 올리고 서로 코드 리뷰하면서 Git 협업 방식에 익숙해졌습니다.\n\n### 향후 수정할 부분\n- [ ] 아우누리 공지 수집 (로그인 처리)\n- [ ] 첨부파일(HWP, PDF) 내용 읽기\n- [ ] 과제 등록 기능\n- [ ] 검색, 달력 보기\n- [ ] 전체 학과 게시판으로 확대\n\n---\n\n## 5. 기타\n\n### 개발 일정\n| 주차 | A 수집 | B AI 정리 (본인) | C 판단·정리 | D 화면·자동화 |\n|------|--------|-----------------|------------|--------------|\n| 10주차 | 게시판 확인, 일반공지 수집, API 신청 | GitHub Models 연결, 프롬프트 초안 | 데이터 형식 설계·공유, 관련도 기준 | 저장소 세팅, Secrets, 웹페이지 틀 |\n| 11주차 | 나머지 6곳 추가, 본문, 새 공지 찾기 | 형식 검사, 한도 대응, 중복 합치기 | 관련도, 마감 임박, 자동 커밋 | 디스코드 브리핑, 공지 목록 |\n| 12주차 | 오류 자동 Issue, 수집 오류 수정 | 날씨·옷차림, 프롬프트 보완 | 지난 공지 보관, 설정 Issue 양식 | 분류·정렬 버튼, Pages 배포 |\n| 13주차 | 온통청년 API 연동 | 청년정책 요약·분류 | 나이·지역 조건 비교 | 정부 정책 분류, 발표 자료 취합 |\n\n### 협업 방식\n- 작업은 모두 **PR**로 올려 서로 코드 리뷰했습니다.\n- 할 일은 **Issue**로 관리했습니다.\n\n### 참고\n- 한기대 게시판 수집 오픈소스 코드(MIT 라이선스)를 참고했습니다.\n"
+ },
+ {
+  "id": "block-plan",
+  "emoji": "🧱",
+  "title": "BLOCK PLAN",
+  "kind": "개인 프로젝트",
+  "summary": "마인크래프트 건축을 층별로 설계하고 필요한 재료를 자동 계산하는 웹 편집기. 이미지를 블록 픽셀아트로 변환",
+  "tagline": "마크 설계도 편집기 · 층별 설계와 재료 자동 계산",
+  "period": "2026.11",
+  "team": "개인",
+  "role": "기획 · 디자인 · 개발 전체",
+  "tech": [
+   "JavaScript",
+   "HTML / CSS",
+   "Canvas API"
+  ],
+  "links": [
+   {
+    "label": "실행해 보기",
+    "href": "block-plan/"
+   }
+  ],
+  "md": "# 🧱 BLOCK PLAN: 마크 설계도 편집기\n\n> 마인크래프트 건축을 층별로 설계하고, 필요한 재료를 자동으로 계산하는 웹 편집기\n> 이미지를 넣으면 블록 픽셀아트로 바꿔줍니다.\n\n- **종류**: 개인 프로젝트\n- **사용 기술**: HTML, CSS, JavaScript (Canvas API), 외부 라이브러리 없음\n- **실행해 보기**: [https://hanjaewon182.github.io/hanjaewon-portfolio/block-plan/](https://hanjaewon182.github.io/hanjaewon-portfolio/block-plan/)\n\n---\n\n## 1. 프로젝트 소개\n\n마인크래프트에서 큰 건축을 할 때 층마다 어떤 블록을 어디에 놓을지, 블록이 몇 개 필요한지 따로 계산하기가 번거로웠습니다. 그래서 **위에서 내려다본 평면도를 층별로 그리면 재료 개수까지 바로 알려주는 편집기**를 만들었습니다.\n\n### 주요 기능\n| 기능 | 설명 |\n|------|------|\n| 그리기 도구 | 연필, 지우개, 채우기, 스포이드, 직선, 사각형, 원·타원, 화면 이동 |\n| 대칭 그리기 | 좌우·상하 대칭으로 한 번에 그리기 |\n| 층(높이) 관리 | 층 추가·이름 변경, 아래층을 흐리게 겹쳐 보기 |\n| 블록 팔레트 | 콘크리트, 양털, 테라코타, 돌·광물, 나무, 자연 등 분류별 검색 |\n| 재료 계산 | 현재 층 / 전체 층의 블록 개수를 **세트(64개)·셜커 상자** 단위로 표시, 목록 복사 |\n| 이미지 → 블록 변환 | 사진을 블록 픽셀아트로 변환 (사용할 블록 종류 선택, 디더링) |\n| 좌표 표시 | 마우스 위치의 X·Z 좌표, 중심 기준 좌표, 청크 번호 |\n| 저장 | 자동 저장(브라우저), 저장 코드로 공유·불러오기, PNG 내보내기 |\n| 실행취소 | 최대 200단계 실행취소·다시 실행 (Ctrl+Z / Ctrl+Y) |\n\n<!-- 스크린샷: docs/screenshot.png 로 저장 후 ![화면](docs/screenshot.png) -->\n\n---\n\n## 2. 실행 방법\n\n설치가 필요 없습니다.\n\n- **바로 열기**: `index.html`을 내려받아 브라우저(Chrome, Edge 등)로 엽니다.\n- **웹에서 바로 실행**: [https://hanjaewon182.github.io/hanjaewon-portfolio/block-plan/](https://hanjaewon182.github.io/hanjaewon-portfolio/block-plan/)\n\n### 사용법\n1. **새로 만들기**로 캔버스 크기를 정합니다.\n2. 오른쪽 팔레트에서 블록을 고르고, 왼쪽 도구로 그립니다.\n3. 층을 추가해서 높이별로 설계합니다.\n4. **필요한 재료**에서 블록 개수를 확인하고 복사합니다.\n5. **저장 코드**를 복사해 두면 나중에 그대로 불러올 수 있습니다.\n\n| 단축키 | 기능 |\n|--------|------|\n| B / E / G / I | 연필 / 지우개 / 채우기 / 스포이드 |\n| L / R / O | 직선 / 사각형 / 원 |\n| H | 화면 이동 |\n| Ctrl+Z / Ctrl+Y | 실행취소 / 다시 실행 |\n\n---\n\n## 3. 내가 한 부분 중 중요하게 생각한 부분\n\n> 개인 프로젝트로 기획, 화면, 기능 전체를 직접 만들었습니다. 그중 알고리즘이 들어간 부분 네 가지를 설명합니다.\n\n### 3.1 이미지 → 블록: CIELAB 색 거리 + Floyd–Steinberg 디더링\n사진의 각 픽셀과 가장 비슷한 블록을 찾을 때 RGB 거리로 비교하면 사람 눈에 비슷해 보이는 색과 결과가 다를 때가 많습니다. 그래서 **사람의 색 인식에 가까운 CIELAB 색 공간**으로 바꾼 뒤 거리를 비교했습니다.\n\n```js\n// RGB → CIELAB 변환\nfunction toLab(r,g,b){\n  const f=c=>{c/=255;return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4)};\n  const R=f(r),G=f(g),Bb=f(b);\n  let x=(R*.4124+G*.3576+Bb*.1805)/.95047,y=R*.2126+G*.7152+Bb*.0722,z=(R*.0193+G*.1192+Bb*.9505)/1.08883;\n  const h=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;x=h(x);y=h(y);z=h(z);\n  return[116*y-16,500*(x-y),200*(y-z)];\n}\n```\n\n- **캐시**: 같은 색을 매번 다시 계산하지 않도록 RGB를 6비트씩 묶은 키로 결과를 저장해서 큰 이미지도 빠르게 변환합니다.\n- **디더링**: 블록 색이 부족해서 생기는 오차를 주변 픽셀에 7/16, 3/16, 5/16, 1/16 비율로 나눠 주는 **Floyd–Steinberg 디더링**을 선택할 수 있게 해서, 사진의 그라데이션을 자연스럽게 표현했습니다.\n\n```js\nadd(x+1,y,7/16); add(x-1,y+1,3/16); add(x,y+1,5/16); add(x+1,y+1,1/16);\n```\n\n### 3.2 실행취소: 바뀐 칸만 기록\n매번 캔버스 전체를 복사하면 큰 설계도에서 메모리를 많이 씁니다. 그래서 한 번의 동작(드래그 한 번)에서 **바뀐 칸의 위치·이전 값·새 값만** 타입 배열(`Int32Array`, `Uint16Array`)에 저장했습니다.\n\n```js\nfunction commitAction(){\n  ...\n  m.forEach((o,i)=>{idx[k]=i;old[k]=o;nw[k]=L.data[i];k++});\n  undoStack.push({L,idx,old,nw}); if(undoStack.length>200)undoStack.shift(); redoStack=[];\n}\n```\n\n### 3.3 저장 코드: 런 길이 인코딩(RLE)\n설계도에는 같은 블록이 연속으로 이어지는 경우가 많아서, `5*120`(5번 블록이 120칸 연속)처럼 **런 길이 인코딩**으로 압축한 뒤 Base64로 바꿔 짧은 문자열로 공유할 수 있게 했습니다.\n\n```js\nfunction encodeLayer(d){\n  const out=[];let prev=d[0],n=0;\n  for(let i=0;i<=d.length;i++){\n    if(i<d.length&&d[i]===prev){n++;continue}\n    out.push(n>1?prev+'*'+n:''+prev);\n    if(i<d.length){prev=d[i];n=1}\n  }\n  return out.join(',');\n}\n```\n\n### 3.4 마인크래프트 단위로 재료 표시\n블록 개수를 `세트(64개)`와 `셜커 상자(1,728개)` 단위로 바꿔서 보여주어, 게임 안에서 바로 재료를 준비할 수 있게 했습니다.\n\n---\n\n## 4. 느낀 점 및 향후 수정할 부분\n\n### 느낀 점\n- 색 비교 하나도 어떤 색 공간을 쓰느냐에 따라 결과가 크게 달라진다는 것을 알았습니다.\n- 실행취소와 저장 기능을 만들면서, 데이터를 어떻게 저장할지에 따라 속도와 메모리 사용량이 달라진다는 것을 경험했습니다.\n\n### 향후 수정할 부분\n- [ ] 3D 미리보기\n- [ ] `.schem` / `.litematic` 파일 내보내기\n- [ ] 블록 텍스처 이미지로 표시\n- [ ] 계단·반 블록처럼 방향이 있는 블록 지원\n\n---\n\n## 5. 기타\n\n### 디렉터리 구조\n```\nblock-plan/\n├── index.html   # 화면, 스타일, 동작 코드가 모두 들어 있는 단일 파일\n└── README.md\n```\n\n### 지원 환경\n- Chrome, Edge, Safari, Firefox 최신 버전\n- 화면 폭이 좁으면 모바일 배치로 바뀝니다 (터치 그리기 지원)\n\n### 참고\n- 색 변환: sRGB → XYZ → CIELAB 표준 변환식\n- 디더링: Floyd–Steinberg 오차 확산 알고리즘\n- Minecraft는 Mojang Studios의 상표이며, 이 프로젝트는 비공식 팬 도구입니다.\n"
+ },
+ {
+  "id": "arduino-serial-led",
+  "emoji": "💡",
+  "title": "Arduino Serial LED",
+  "kind": "실습",
+  "summary": "시리얼 모니터로 보낸 값에 따라 LED와 3색 신호등을 제어하는 아두이노 실습 2개",
+  "tagline": "시리얼 통신으로 LED·신호등 제어하기",
+  "period": "2026.10",
+  "team": "개인",
+  "role": "회로 구성 · 코드 · 보고서",
+  "tech": [
+   "Arduino UNO",
+   "C++",
+   "Serial 통신"
+  ],
+  "md": "# 💡 Arduino Serial LED Control\n\n> PC에서 시리얼 모니터로 보낸 값에 따라 아두이노 LED를 켜고 끄는 실습 2개\n\n- **과목**: 아두이노 실습\n- **작성일**: 2026.10.28\n- **사용 보드**: Arduino UNO\n\n---\n\n## 1. 프로젝트 소개\n\n| 실습 | 내용 | 입력 → 동작 |\n|------|------|------------|\n| [실습 1. LED 제어](lab1_led_control/lab1_led_control.ino) | LED 1개 켜고 끄기 | `1` ON · `0` OFF · 그 외 `Invalid data!` |\n| [실습 2. LED 신호등](lab2_traffic_light/lab2_traffic_light.ino) | 초록·노랑·빨강 LED 신호등 | `1` 초록 · `2` 노랑 · `3` 빨강 · `0` 전부 OFF · 그 외 `Invalid data!` |\n\n### 준비물\n| 부품 | 실습 1 | 실습 2 |\n|------|:-----:|:-----:|\n| 아두이노 UNO + USB 케이블 | 1 | 1 |\n| 브레드보드 | 1 | 1 |\n| LED | 1 | 3 (초록·노랑·빨강) |\n| 330Ω 저항 | 1 | 3 |\n| 점퍼 와이어 | 3 | 적당량 |\n\n### 회로\n- **실습 1**: D13 → 330Ω 저항 → LED 애노드(+, 긴 다리) → 캐소드(−, 짧은 다리) → GND\n- **실습 2**: 초록 D11 · 노랑 D12 · 빨강 D13, 각 핀 → 330Ω 저항 → LED → GND 레일(공통) → 아두이노 GND\n\n<!-- 회로 사진: docs/ 폴더에 넣고 ![회로](docs/circuit.jpg) 로 첨부 -->\n\n---\n\n## 2. 실행 방법\n\n1. [Arduino IDE](https://www.arduino.cc/en/software)를 설치합니다.\n2. 이 저장소를 내려받습니다.\n   ```bash\n   git clone https://github.com/hanjaewon182/hanjaewon-portfolio.git\n   cd hanjaewon-portfolio/arduino-serial-led\n   ```\n3. `lab1_led_control/lab1_led_control.ino` 또는 `lab2_traffic_light/lab2_traffic_light.ino`를 엽니다.\n4. **도구 → 보드**에서 `Arduino Uno`, **도구 → 포트**에서 연결된 포트를 고르고 업로드합니다.\n5. **시리얼 모니터**를 열고 `9600 baud`, 줄 끝 `새 줄(Newline)`로 설정합니다.\n6. `0`~`3`을 입력하고 Enter를 누릅니다.\n\n### 실행 결과 (실습 2)\n```\nInput: 1\nGreen LED ON\nInput: 7\nInvalid data!\nInput: 0\nAll LED OFF\n```\n\n---\n\n## 3. 내가 한 부분 중 중요하게 생각한 부분\n\n> 회로 구성, 코드 작성, 실험과 보고서 작성을 모두 직접 했습니다.\n\n### 3.1 한 줄 단위 입력 처리 — `readStringUntil('\\n')` + `trim()`\n```cpp\nString input = Serial.readStringUntil('\\n');  // 한 줄 단위로 읽기\ninput.trim();                                 // \\r, 공백 제거\nif (input.length() == 0) return;              // 빈 입력 무시\n```\n- **문제**: 처음에 `Serial.read()`로 한 글자씩 읽으면, 시리얼 모니터가 같이 보내는 줄바꿈 문자(`\\n`)까지 \"임의의 값\"으로 처리되어 `Invalid data!`가 한 번 더 출력됐습니다.\n- **해결**: 입력을 Enter 단위로 한 줄씩 읽고 `trim()`으로 `\\r`과 공백을 지웠습니다. 그 결과 줄 끝 설정이 \"Both NL & CR\"이어도 정상 동작하고, `12`, `abc`처럼 여러 글자 입력도 한 번에 판별할 수 있게 됐습니다.\n\n### 3.2 신호등처럼 하나만 켜기 — `allOff()`\n```cpp\nvoid allOff() {\n  digitalWrite(GREEN_LED, LOW);\n  digitalWrite(YELLOW_LED, LOW);\n  digitalWrite(RED_LED, LOW);\n}\n```\n새 LED를 켜기 전에 항상 `allOff()`를 먼저 불러서, 실제 신호등처럼 **한 번에 하나의 신호만** 켜지게 했습니다. 잘못된 입력에서는 LED 상태를 바꾸지 않고 이전 상태를 유지합니다.\n\n### 3.3 330Ω 저항\nLED에 흐르는 전류를 약 10mA로 제한해서 LED와 아두이노 핀을 보호합니다.\n\n---\n\n## 4. 느낀 점 및 향후 수정할 부분\n\n### 느낀 점\n- 시리얼 통신으로 PC에서 보낸 문자 데이터로 아두이노 출력을 실시간 제어할 수 있다는 것을 확인했습니다.\n- 눈에 보이지 않는 줄바꿈 문자 때문에 생긴 오류를 찾으면서, 입력 데이터를 정리하는 과정이 중요하다는 것을 배웠습니다.\n\n### 향후 수정할 부분\n- [ ] `millis()`를 이용한 자동 신호등 모드 (초록 → 노랑 → 빨강 반복)\n- [ ] 버튼 입력으로 보행자 신호 추가\n- [ ] `if / else if` 대신 `switch`나 배열로 핀을 관리해 LED 개수가 늘어도 코드가 짧게 유지되도록 정리\n\n---\n\n## 5. 기타\n\n### 디렉터리 구조\n```\narduino-serial-led/\n├── lab1_led_control/\n│   └── lab1_led_control.ino     # 실습 1: LED 1개 ON/OFF\n├── lab2_traffic_light/\n│   └── lab2_traffic_light.ino   # 실습 2: LED 신호등\n└── README.md\n```\nArduino IDE는 `.ino` 파일이 같은 이름의 폴더 안에 있어야 열 수 있어서, 실습마다 폴더를 따로 나눴습니다.\n\n### 참고\n- [Arduino Serial 레퍼런스](https://docs.arduino.cc/language-reference/en/functions/communication/serial/)\n"
+ },
+ {
+  "id": "news-diff",
+  "emoji": "📰",
+  "title": "News Diff",
+  "kind": "기획",
+  "summary": "뉴스를 이슈별로 묶고, 어제와 비교해 바뀐 내용만 정리해 주는 GitHub 기반 뉴스 브리핑 기획",
+  "tagline": "매일 쏟아지는 뉴스, 바뀐 것만 자동으로",
+  "period": "2026.10",
+  "team": "4명 (기획안)",
+  "role": "기획 · Diff 판별 설계",
+  "tech": [
+   "GitHub Actions",
+   "GitHub Models",
+   "네이버 검색 API",
+   "difflib"
+  ],
+  "links": [
+   {
+    "label": "기획 발표 자료",
+    "href": "https://github.com/hanjaewon182/hanjaewon-portfolio/blob/main/news-diff/docs/proposal.pdf"
+   }
+  ],
+  "md": "# 📰 News Diff\n\n> 매일 쏟아지는 뉴스, 바뀐 것만 자동으로\n> GitHub Actions 기반 이슈별 뉴스 자동 요약 및 변경 사항 브리핑\n\n- **상태**: 🗂 기획 단계 (창의적공학설계 팀 프로젝트 주제 기획안)\n- **기획 발표 자료**: [docs/proposal.pdf](docs/proposal.pdf)\n- **사용 예정 기술**: Python, GitHub Actions, GitHub Models, GitHub Pages, 네이버 검색 API, 디스코드 웹훅\n\n---\n\n## 1. 프로젝트 소개\n\n### 1.1 기획 배경\n뉴스를 볼 때 불편한 점이 세 가지 있었습니다.\n\n1. **중요한 게 안 보임**: 같은 사건을 다룬 기사가 수십 개씩 올라와서 무엇이 중요한지 파악하기 어렵습니다.\n2. **뭐가 바뀌었는지 모름**: 이어지는 이슈는 어제와 뭐가 달라졌는지 알려면 기사를 다시 다 읽어야 합니다.\n3. **기존 요약은 기사 단위**: 기존 요약 서비스는 기사 1개 단위라 위의 두 문제를 해결하지 못합니다.\n\n→ **기사 단위가 아니라 이슈 단위로, 매번 처음부터가 아니라 바뀐 것만** 정리하는 서비스를 기획했습니다.\n\n### 1.2 한 줄 소개\n매일 쏟아지는 뉴스를 **이슈별로 묶고**, **어제와 비교해** 바뀐 내용만 **매일 자동으로** 정리해주는 GitHub 기반 뉴스 브리핑\n\n### 1.3 주요 기능\n| 항목 | 내용 |\n|------|------|\n| 실행 주기 | 하루 2회 (오전 7시, 오후 7시) 자동 실행 |\n| 분야 | 경제 · 사회 · IT/과학 · 세계 |\n| 이슈 선정 | 분야별 주요 이슈 3~5개 (관련 기사가 많은 순) |\n| 이슈 정보 | 3줄 요약 + 관련 기사 수 + 대표 원문 링크 3개 |\n| 언론사 비교 | 언론사별로 강조점이 다르면 한 줄로 함께 표시 |\n\n### 1.4 핵심 차별점: 어제와 비교해, 바뀐 것만\n| 표시 | 의미 |\n|:---:|------|\n| `+ 신규` | 오늘 처음 나온 이슈 |\n| `~ 업데이트` | 어제부터 이어지는 이슈 → 새로 바뀐 내용만 표시 |\n| `= 변화 없음` | 새 내용이 없는 이슈 → 접어서 숨김 |\n\n이름의 `diff`는 Git에서 바뀐 부분을 비교한다는 뜻입니다. 매일의 결과가 커밋으로 쌓여 이슈가 어떻게 변해왔는지 기록도 남습니다.\n\n### 1.5 결과 확인 방법\n- **GitHub Pages 웹페이지**: 오늘의 브리핑과 날짜별 기록을 한 페이지에서 확인\n- **디스코드 알림**: 오늘의 이슈 제목과 페이지 링크를 짧게 전송\n\n```\n오늘의 News Diff · 12/08 오전 7시\n[경제]\n~ 업데이트  [이슈 제목]\n   어제 대비 새로운 점: [한 줄 요약] · 관련 기사 N건 · 원문 링크 3개\n+ 신규      [이슈 제목]\n   [3줄 요약] · 관련 기사 N건 · 원문 링크 3개\n= 변화 없음 N건 (펼치기)\n```\n\n### 1.6 동작 흐름\n```\n① 자동 실행       ② 뉴스 수집       ③ 이슈 묶기·요약   ④ 어제와 비교   ⑤ 결과 저장   ⑥ 게시·알림\nGitHub Actions →  네이버 검색 API →  AI              →  Diff         →  커밋       →  Pages, 디스코드\n```\n하루 2번, 이 흐름 전체가 사람 손 없이 자동으로 실행됩니다.\n\n### 1.7 사용 기술 (예정)\n| 모듈 | 하는 일 |\n|------|--------|\n| `requests` | 네이버 검색 API 호출, 디스코드 웹훅 알림 전송 |\n| `openai` | GitHub Models 호출 (OpenAI 호환 방식) |\n| `anthropic` | Claude API 호출 (대안 AI를 쓸 경우) |\n| `jinja2` | 요약 결과를 웹페이지(HTML)로 만들기 |\n| `json`, `datetime` | 결과 저장·불러오기, 날짜별 파일 이름, 오전·오후 구분 |\n| `difflib` | 어제와 오늘 요약 비교 (Diff 기능 보조) |\n\n**AI 선택**: 무료이고 Actions 기본 토큰으로 바로 호출할 수 있는 **GitHub Models**를 기본으로 씁니다. 한도나 요약 품질이 부족하면 **Claude Haiku 5.5**(예상 한 달 약 1,600원)로 바꿀 계획입니다. 바꾸기 쉽도록 AI 호출 부분은 따로 분리합니다.\n\n---\n\n## 2. 실행 방법\n\n> ⚠️ 현재는 **기획 단계**라 실행 가능한 코드가 없습니다. 아래는 구현 후의 실행 방법(예정)입니다.\n\n1. 저장소를 Fork 합니다.\n2. **Settings → Secrets and variables → Actions**에 다음 값을 등록합니다.\n   | 이름 | 값 |\n   |------|----|\n   | `NAVER_CLIENT_ID` / `NAVER_CLIENT_SECRET` | 네이버 검색 API 키 |\n   | `DISCORD_WEBHOOK_URL` | 디스코드 채널 웹훅 주소 |\n\n   GitHub Models는 Actions 기본 토큰으로 호출하므로 키가 필요 없습니다.\n3. **Settings → Pages**에서 배포 브랜치를 선택합니다.\n4. **Actions** 탭에서 워크플로를 켜면 매일 오전 7시, 오후 7시에 자동 실행됩니다.\n\n---\n\n## 3. 내가 한 부분: 기획 · Diff 판별 설계\n\n<!-- ✏️ 실제 맡은 역할에 맞게 고쳐주세요 -->\n> 주제 기획과 발표 자료 작성, 핵심 기능인 **어제 ↔ 오늘 이슈 비교(Diff)** 로직 설계\n\n### 3.1 왜 이 부분이 중요한가\nNews Diff의 차별점은 \"요약\"이 아니라 **\"바뀐 것만 보여주기\"**입니다. 어제 이슈와 오늘 이슈를 정확히 짝지어야 신규·업데이트·변화 없음을 구분할 수 있고, 이 판별이 틀리면 서비스 전체가 의미 없어집니다.\n\n### 3.2 Diff 판별 알고리즘 (설계)\n1. **이슈 짝짓기**: 오늘 이슈마다 어제 이슈 중 가장 비슷한 것을 찾습니다. 제목·핵심 키워드가 겹치는 정도와, 같은 기사 링크를 공유하는지로 판단합니다.\n2. **신규 판별**: 비슷한 어제 이슈가 없으면 `+ 신규`\n3. **업데이트 판별**: 짝이 있으면 어제 요약과 오늘 요약을 문장 단위로 비교해서, 어제 없던 문장이 있으면 `~ 업데이트`로 표시하고 그 문장만 보여줍니다.\n4. **변화 없음**: 새 문장이 없으면 `= 변화 없음`으로 접어 둡니다.\n\n```python\n# 설계용 의사 코드\nfrom difflib import SequenceMatcher\n\ndef similarity(a, b):\n    return SequenceMatcher(None, a, b).ratio()\n\ndef classify(today_issue, yesterday_issues, threshold=0.6):\n    best = max(yesterday_issues,\n               key=lambda y: similarity(today_issue[\"title\"], y[\"title\"]),\n               default=None)\n    if best is None or similarity(today_issue[\"title\"], best[\"title\"]) < threshold:\n        return \"new\", today_issue[\"summary\"]\n\n    old = set(best[\"summary\"])                       # 어제 요약 문장들\n    added = [s for s in today_issue[\"summary\"] if s not in old]\n    return (\"updated\", added) if added else (\"unchanged\", [])\n```\n\n### 3.3 설계에서 고민한 점\n- **같은 사건, 다른 제목**: 언론사마다 제목이 달라서 제목 비교만으로는 부족합니다. 그래서 AI가 이슈를 묶을 때 핵심 키워드를 함께 뽑게 하고, 키워드 겹침도 같이 보기로 했습니다.\n- **기록 남기기**: 날짜별 결과 파일을 커밋으로 저장하면, 어제 결과를 따로 DB에 저장하지 않아도 저장소에서 바로 불러와 비교할 수 있습니다.\n\n---\n\n## 4. 느낀 점 및 향후 수정할 부분\n\n<!-- ✏️ 본인 말로 고쳐주세요 -->\n### 느낀 점\n- \"뉴스 요약\"처럼 이미 있는 서비스도, 문제를 다르게 정의하면(기사 단위 → 이슈 단위, 전체 → 바뀐 것만) 새로운 기능이 된다는 것을 배웠습니다.\n- Git의 diff 개념을 뉴스에 적용해 보면서, 개발 도구의 아이디어가 다른 분야에도 쓰일 수 있다는 점이 흥미로웠습니다.\n\n### 향후 수정할 부분\n- [ ] 실제 구현 (11주차 계획: 경제 분야 하나로 수집 → 요약 → 저장 → 웹페이지까지 먼저 완성)\n- [ ] 이슈 짝짓기 기준값(threshold)을 실제 데이터로 조정\n- [ ] 무료 AI의 글 양 제한에 맞춰 기사를 나눠 보내는 처리\n- [ ] 수집 오류 시 자동 보고\n\n---\n\n## 5. 기타\n\n### 개발 일정 (계획)\n| 주차 | 목표 |\n|------|------|\n| 10주차 | API 키 발급, AI 연결 테스트, 데이터 형식 초안, 저장소·Actions 세팅 |\n| 11주차 | 경제 분야로 수집 → 요약 → 저장 → 웹페이지 1차 완성 |\n| 12주차 | 4개 분야 확대, 디스코드 알림, Diff 기능, 하루 2회 자동 실행 |\n| 13주차 | 오류 자동 보고, 날짜별 기록 정리, 전체 테스트·발표 준비 |\n\n### 관련 프로젝트\n최종 팀 프로젝트는 같은 구조(Actions + GitHub Models + Pages + 디스코드)를 학교 공지에 적용한 [한기대 공지비서](../kut-notice-bot)로 진행했습니다.\n"
+ }
+];
+
+const $ = id => document.getElementById(id);
+const repoUrl = p => `https://github.com/${GITHUB_ID}/${REPO}/tree/main/${p.id}`;
+$('ghLink').href = `https://github.com/${GITHUB_ID}`;
+
+/* ---------- 목록 ---------- */
+const KINDS = ['전체', ...new Set(PROJECTS.map(p => p.kind))];
+let filter = '전체';
+function tagClass(k){ return k.includes('팀') ? 'tag team' : k.includes('기획') ? 'tag plan' : 'tag'; }
+function renderFilters(){
+  $('filters').innerHTML = KINDS.map(k => `<button class="filter${k===filter?' on':''}" data-k="${k}">${k}</button>`).join('');
+  $('filters').querySelectorAll('button').forEach(b => b.onclick = () => { filter = b.dataset.k; renderFilters(); renderGrid(); });
+}
+function renderGrid(){
+  const list = PROJECTS.filter(p => filter === '전체' || p.kind === filter);
+  $('pcount').textContent = `${list.length}개`;
+  $('grid').innerHTML = list.map(p => `
+    <a class="card" href="#/project/${p.id}">
+      <span class="more">자세히 →</span>
+      <div class="top"><div class="icon">${p.emoji}</div><span class="${tagClass(p.kind)}">${p.kind}</span></div>
+      <h3>${p.title}</h3>
+      <p>${p.summary}</p>
+      <dl class="meta">
+        <div><dt>팀</dt><dd>${p.team}</dd></div>
+        <div><dt>역할</dt><dd>${p.role}</dd></div>
+      </dl>
+      <div class="tech">${p.tech.map(t => `<span>${t}</span>`).join('')}</div>
+    </a>`).join('');
+}
+
+/* ---------- 상세 ---------- */
+marked.use({ gfm: true });
+function slug(s){ return s.toLowerCase().replace(/[^\w가-힣]+/g,'-').replace(/^-|-$/g,''); }
+function cleanMd(md){
+  md = md.replace(/<!--[\s\S]*?-->/g, '').split('[아이디]').join(GITHUB_ID);
+  const i = md.indexOf('\n---\n');               // 제목·요약 부분은 위 헤더로 대신 보여줌
+  return i >= 0 ? md.slice(i + 5) : md;
+}
+function showDetail(id){
+  const p = PROJECTS.find(x => x.id === id);
+  if (!p) { location.hash = '#/'; return; }
+  document.body.classList.add('detail');
+  document.title = `${p.title} · 한재원`;
+  $('dIcon').textContent = p.emoji;
+  $('dTitle').textContent = p.title;
+  $('dSum').textContent = p.tagline;
+  const acts = [`<a class="btn dark" href="${repoUrl(p)}" target="_blank" rel="noopener">GitHub 저장소</a>`];
+  (p.links || []).forEach(l => acts.push(`<a class="btn" href="${l.href.split('[아이디]').join(GITHUB_ID)}" target="_blank" rel="noopener">${l.label}</a>`));
+  $('dActions').innerHTML = acts.join('');
+  $('dMeta').innerHTML = [['구분', p.kind], ['기간', p.period], ['팀 구성', p.team], ['내 역할', p.role]]
+    .map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join('');
+  $('dTech').innerHTML = p.tech.map(x => `<span class="chip">${x}</span>`).join('');
+  $('dMembers').innerHTML = p.members ? `<div class="members"><h4>팀원 구성</h4>${p.members.map(m =>
+    `<div class="mem${m.me?' me':''}"><b>${m.part}</b><span>${m.name}${m.me?' (나)':''}</span><span class="r">${m.task}</span></div>`).join('')}</div>` : '';
+  const body = $('dBody');
+  body.innerHTML = marked.parse(cleanMd(p.md));
+  body.querySelectorAll('pre code').forEach(c => { try { hljs.highlightElement(c); } catch(e){} });
+  body.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+  const hs = [...body.querySelectorAll('h2')];
+  hs.forEach(h => h.id = slug(h.textContent));
+  $('dToc').innerHTML = hs.length ? `<h4>목차</h4>` + hs.map(h => `<a href="#" data-t="${h.id}">${h.textContent}</a>`).join('') : '';
+  $('dToc').querySelectorAll('a').forEach(a => a.onclick = e => { e.preventDefault(); $(a.dataset.t).scrollIntoView({ behavior: 'smooth' }); });
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 라우팅 ---------- */
+function route(){
+  const h = location.hash;
+  const m = h.match(/^#\/project\/(.+)$/);
+  if (m) return showDetail(decodeURIComponent(m[1]));
+  const wasDetail = document.body.classList.contains('detail');
+  document.body.classList.remove('detail');
+  document.title = '한재원 · Portfolio';
+  const sec = h.replace('#/', '');
+  if (sec && $(sec)) requestAnimationFrame(() => $(sec).scrollIntoView({ behavior: wasDetail ? 'auto' : 'smooth' }));
+  else if (wasDetail) window.scrollTo(0, 0);
+}
+document.querySelectorAll('[data-scroll]').forEach(a => a.addEventListener('click', e => {
+  if (!document.body.classList.contains('detail') && location.hash === a.getAttribute('href')) { e.preventDefault(); $(a.dataset.scroll).scrollIntoView({ behavior: 'smooth' }); }
+}));
+addEventListener('hashchange', route);
+addEventListener('scroll', () => $('nav').classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+/* 목차 현재 위치 표시 */
+addEventListener('scroll', () => {
+  if (!document.body.classList.contains('detail')) return;
+  let cur = null;
+  document.querySelectorAll('#dBody h2').forEach(h => { if (h.getBoundingClientRect().top < 120) cur = h.id; });
+  document.querySelectorAll('#dToc a').forEach(a => a.classList.toggle('on', a.dataset.t === cur));
+}, { passive: true });
+
+renderFilters(); renderGrid(); route();
+</script>
+</body>
+</html>
