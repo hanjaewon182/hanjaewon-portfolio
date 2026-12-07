@@ -1,0 +1,23 @@
+{
+  "title": "News Diff",
+  "emoji": "📰",
+  "kind": "기획",
+  "summary": "뉴스를 이슈별로 묶고, 어제와 비교해 바뀐 내용만 정리해 주는 GitHub 기반 뉴스 브리핑 기획",
+  "tagline": "매일 쏟아지는 뉴스, 바뀐 것만 자동으로",
+  "period": "2026.10",
+  "team": "4명 (기획안)",
+  "role": "기획 · Diff 판별 설계",
+  "tech": [
+    "GitHub Actions",
+    "GitHub Models",
+    "네이버 검색 API",
+    "difflib"
+  ],
+  "order": 2,
+  "links": [
+    {
+      "label": "기획 발표 자료",
+      "href": "https://github.com/hanjaewon182/hanjaewon-portfolio/blob/main/news-diff/docs/proposal.pdf"
+    }
+  ]
+}

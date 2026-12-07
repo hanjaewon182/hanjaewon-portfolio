@@ -1,0 +1,19 @@
+{
+  "title": "프로젝트 이름",
+  "emoji": "📁",
+  "kind": "개인 프로젝트",
+  "summary": "카드에 보일 한 줄 설명",
+  "tagline": "상세 페이지 맨 위에 보일 부제목",
+  "period": "2026.09 ~ 2026.12",
+  "team": "개인",
+  "role": "기획 · 개발",
+  "tech": ["Python", "GitHub Actions"],
+  "order": 99,
+  "links": [
+    { "label": "발표 자료", "href": "https://..." }
+  ],
+  "members": [
+    { "part": "A 파트", "name": "이름", "task": "맡은 일" },
+    { "part": "B 파트", "name": "한재원", "task": "맡은 일", "me": true }
+  ]
+}
