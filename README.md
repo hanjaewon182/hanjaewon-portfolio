@@ -41,7 +41,7 @@
 
 흩어진 학교 공지를 자동으로 모으고, AI가 대상·마감을 정리해 매일 아침 디스코드로 알려주는 봇
 
-**팀** 4명 · 팀장<br>
+**팀** 4명 · 창의적공학설계 2팀<br>
 **역할** AI 정리 (B 파트)<br>
 **기술** Python · GitHub Actions · GitHub Models · GitHub Pages · Discord Webhook
 
