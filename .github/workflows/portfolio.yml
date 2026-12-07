@@ -1,0 +1,94 @@
+name: 포트폴리오 자동 업데이트
+
+on:
+  issues:
+    types: [opened]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: portfolio
+  cancel-in-progress: false
+
+jobs:
+  add-project:
+    if: >-
+      github.event_name == 'issues' &&
+      startsWith(github.event.issue.title, '[프로젝트 추가]') &&
+      github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 양식 내용으로 프로젝트 폴더 만들기
+        id: make
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python scripts/portfolio.py from-issue
+
+      - name: 카드 목록 다시 만들기
+        run: python scripts/portfolio.py build
+
+      - name: 저장소에 반영
+        env:
+          TITLE: ${{ steps.make.outputs.title }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "프로젝트 추가: $TITLE"
+          git push
+
+      - name: 완료 댓글 달고 이슈 닫기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
+          PID: ${{ steps.make.outputs.id }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          NAME="${REPO#*/}"
+          gh issue close "$NUM" --repo "$REPO" --comment "✅ 프로젝트를 추가했어요!
+
+          - 폴더: https://github.com/$REPO/tree/main/$PID
+          - 웹사이트: https://$OWNER.github.io/$NAME/#/project/$PID
+
+          웹사이트에는 1~2분 뒤에 보여요. 내용을 고치려면 \`$PID/README.md\`와 \`$PID/project.json\`을 수정하면 돼요."
+
+      - name: 실패하면 알려주기
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+          ERR: ${{ steps.make.outputs.error }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue comment "$NUM" --repo "$REPO" --body "❌ 추가하지 못했어요. ${ERR:-자세한 내용은 실행 기록을 확인해 주세요.}
+
+          실행 기록: $RUN"
+
+  rebuild:
+    if: github.event_name != 'issues'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 카드 목록 다시 만들기
+        run: python scripts/portfolio.py build
+      - name: 바뀐 게 있으면 반영
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects.json README.md
+          git diff --cached --quiet || (git commit -m "프로젝트 목록 업데이트" && git push)
