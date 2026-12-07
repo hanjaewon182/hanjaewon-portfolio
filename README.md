@@ -1,16 +1,15 @@
-<h1 align="center">안녕하세요, 한재원입니다 👋</h1>
-<p align="center">불편한 일을 자동화하고, 필요한 도구를 직접 만드는 것을 좋아합니다.</p>
+<h1 align="center">모든 프로젝트의 모음집</h1>
 <p align="center">
   <a href="https://hanjaewon182.github.io/hanjaewon-portfolio/"><img src="https://img.shields.io/badge/Portfolio-18181B?style=for-the-badge&logo=githubpages&logoColor=white" alt="Portfolio"></a>
-  <a href="mailto:[이메일]"><img src="https://img.shields.io/badge/Email-2563EB?style=for-the-badge&logo=maildotru&logoColor=white" alt="Email"></a>
+  <a href="mailto:hanjaewon182@gmail.com"><img src="https://img.shields.io/badge/Email-2563EB?style=for-the-badge&logo=maildotru&logoColor=white" alt="Email"></a>
 </p>
 
 ---
 
 ## 🙋 About Me
-- 🎓 한국기술교육대학교 [학과] [학년]
-- 🔭 관심 분야: 자동화, AI 활용, 웹
-- 📫 [이메일]
+- 🎓 한국기술교육대학교 컴퓨터학부
+- 🔭 관심 분야: 자동화, AI 활용, 웹, 보안
+- 📫 hanjaewon182@gmail.com
 
 ---
 
